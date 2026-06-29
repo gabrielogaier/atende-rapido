@@ -1,0 +1,6 @@
+pyautogui
+pyperclip
+pynput
+pystray
+Pillow
+pywinauto

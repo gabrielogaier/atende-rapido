@@ -1,0 +1,92 @@
+{
+  "app_name": "Atende Rápido",
+  "version": "0.7.0",
+  "start_with_windows": false,
+  "triggers": [
+    {
+      "id": "saudacao_inicial",
+      "sequencia": "q1",
+      "titulo": "Saudação inicial",
+      "texto": "Olá, tudo bem? Meu nome é [SEU NOME] e vou te ajudar por aqui."
+    },
+    {
+      "id": "solicitar_dados",
+      "sequencia": "q2",
+      "titulo": "Solicitar dados",
+      "texto": "Para localizar seu atendimento, pode me informar seu nome completo e CPF/CNPJ, por favor?"
+    },
+    {
+      "id": "verificacao",
+      "sequencia": "q3",
+      "titulo": "Verificação",
+      "texto": "Vou verificar essa informação para você. Peço que aguarde um momento, por favor."
+    },
+    {
+      "id": "retorno_analise",
+      "sequencia": "q4",
+      "titulo": "Retorno após análise",
+      "texto": "Verifiquei as informações e vou te explicar o que aconteceu."
+    },
+    {
+      "id": "confirmacao",
+      "sequencia": "q5",
+      "titulo": "Pedido de confirmação",
+      "texto": "Pode confirmar se ficou tudo certo por aí?"
+    },
+    {
+      "id": "prazo",
+      "sequencia": "q6",
+      "titulo": "Orientação de prazo",
+      "texto": "O prazo para essa solicitação é de até [PRAZO]. Assim que houver atualização, você será informado."
+    },
+    {
+      "id": "encaminhamento",
+      "sequencia": "q7",
+      "titulo": "Encaminhamento",
+      "texto": "Vou encaminhar sua solicitação para o setor responsável e acompanhar o retorno."
+    },
+    {
+      "id": "indisponibilidade",
+      "sequencia": "q8",
+      "titulo": "Indisponibilidade",
+      "texto": "No momento, essa opção está indisponível. Posso verificar uma alternativa para você."
+    },
+    {
+      "id": "encerramento",
+      "sequencia": "q9",
+      "titulo": "Encerramento",
+      "texto": "Fico à disposição caso precise de mais alguma coisa. Tenha um ótimo dia!"
+    },
+    {
+      "id": "agradecimento_final",
+      "sequencia": "q0",
+      "titulo": "Agradecimento final",
+      "texto": "Agradeço pelo contato. Foi um prazer ajudar."
+    }
+  ],
+  "ai": {
+    "enabled": false,
+    "provider": "OpenAI",
+    "endpoint": "https://api.openai.com/v1/chat/completions",
+    "model": "gpt-4o-mini",
+    "temperature": 0.3,
+    "max_context_chars": 12000,
+    "company_instructions": "",
+    "hotkeys": {
+      "open_panel": "alt+i",
+      "read_screen": "alt+l",
+      "paste_result": "alt+p"
+    },
+    "api_format": "openai_compatible",
+    "max_output_tokens": 1200
+  },
+  "replacement_timing": {
+    "input_settle_delay": 0.035,
+    "clipboard_copy_attempts": 3,
+    "clipboard_copy_delay": 0.025,
+    "backspace_interval": 0.006,
+    "before_paste_delay": 0.025,
+    "after_paste_delay": 0.12,
+    "clipboard_restore_delay": 0.55
+  }
+}

@@ -1,0 +1,29 @@
+# Ambiente local
+.venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Build / empacotamento
+build/
+dist/
+installer_output/
+*.spec
+
+# Arquivos gerados a partir dos ícones em Base64
+icons/icon.ico
+icons/icon.png
+
+# Configurações locais/sensíveis geradas em execução
+ai_key.sec
+*.log
+
+# Sistema/editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

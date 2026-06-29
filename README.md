@@ -1,40 +1,67 @@
 # Atende Rápido
 
-**Atende Rápido** é um aplicativo Windows para agilizar atendimentos por meio de textos prontos acionados por sequências digitadas.
+**Atende Rápido** é um aplicativo Windows para acelerar a escrita em atendimentos, e-mails, chats, sistemas internos e outros campos de texto. O usuário digita uma sequência curta, como `q1`, e o aplicativo substitui automaticamente pelo texto configurado.
 
-A ideia é simples: o usuário digita uma sequência curta, como `q1`, `q2`, `q-` ou `qq`, e o aplicativo substitui automaticamente essa sequência pelo texto configurado.
+A versão atual também inclui um painel de IA opcional para criar, corrigir, resumir, reescrever ou responder textos com provedores configuráveis como OpenAI, Claude/Anthropic, OpenRouter, Groq, Ollama local ou endpoint personalizado compatível.
 
-O projeto foi criado para reduzir digitação repetitiva, evitar erros manuais, padronizar respostas e tornar o atendimento mais rápido sem depender de copiar e colar mensagens manualmente.
-
-## Funcionalidades
+## Principais recursos
 
 - Substituição automática de sequências digitadas por textos prontos.
-- Interface simples para cadastrar e editar atalhos.
-- Botão único para **Ativar** ou **Desativar** a substituição.
-- Salvamento de configurações em arquivo local.
-- Carregamento de configurações já existentes.
-- Validação de conflito entre sequências, evitando casos como `q1` e `q11`.
-- Sugestões de sequências alternativas, como `q-`, `q=`, `q/`, `q.` e `qq`.
-- Funcionamento em segundo plano.
-- Ícone na bandeja do Windows ao minimizar.
-- Encerramento pelo botão direito no ícone da bandeja.
-- Trava de instância única para evitar múltiplos ícones/processos.
-- Build com PyInstaller.
-- Instalador com Inno Setup.
+- Cadastro e edição dos textos pela interface do aplicativo.
+- Funcionamento em segundo plano com ícone na bandeja do Windows.
+- Proteção contra múltiplas instâncias abertas ao mesmo tempo.
+- Opção para iniciar junto com o Windows.
+- Painel flutuante de IA com atalhos configuráveis.
+- Leitura textual da janela ativa, quando o aplicativo em uso expõe conteúdo por acessibilidade.
+- API key protegida localmente e nunca exibida após salvar.
+- Suporte a provedores OpenAI, Claude/Anthropic e APIs compatíveis.
+- Build com PyInstaller e instalador com Inno Setup.
 
 ## Exemplo de uso
 
-Com o aplicativo ativo, o usuário digita:
+Com o Atende Rápido ativo, o usuário digita:
 
 ```text
 q1
 ```
 
-O aplicativo remove a sequência digitada e cola automaticamente o texto configurado, por exemplo:
+O aplicativo substitui a sequência pelo texto configurado, por exemplo:
 
 ```text
 Olá, tudo bem? Meu nome é [SEU NOME] e vou te ajudar por aqui.
 ```
+
+## IA integrada
+
+A IA é opcional. Quando configurada, o usuário pode abrir um painel flutuante para trabalhar sobre um texto selecionado, uma mensagem, uma conversa ou o conteúdo textual da janela ativa.
+
+Ações disponíveis incluem:
+
+- responder mensagem;
+- responder conversa;
+- reescrever;
+- corrigir;
+- resumir;
+- expandir;
+- criar texto;
+- executar uma instrução personalizada.
+
+A resposta gerada aparece no painel para revisão. O Atende Rápido não envia mensagens automaticamente: o usuário continua no controle do texto final.
+
+## Segurança da API key
+
+A chave da API não é salva no `config.json` e não é exibida novamente depois de cadastrada. No Windows, o aplicativo usa proteção local via DPAPI quando disponível.
+
+Arquivos locais usados pelo aplicativo instalado:
+
+```text
+%APPDATA%\AtendeRapido\config.json
+%APPDATA%\AtendeRapido\ai_key.sec
+```
+
+Em atualizações por cima, esses arquivos são preservados. Na desinstalação pelo instalador, as configurações locais, logs e a chave protegida são removidos.
+
+Observação: em redes corporativas com inspeção HTTPS/TLS, a infraestrutura da própria empresa pode analisar o tráfego de saída para o provedor de IA.
 
 ## Estrutura do projeto
 
@@ -48,15 +75,17 @@ atende_rapido/
 ├── build_windows.bat
 ├── setup_windows.bat
 ├── clean_build.bat
+├── restore_icons.bat
 ├── icons/
-│   ├── icon.png
-│   └── icon.ico
+│   ├── icon.ico.b64
+│   └── icon.png.b64
 ├── installer/
 │   └── AtendeRapido.iss
-├── README_EXECUTAR.md
-├── README_DEV.md
-└── README_CORRECAO_BANDEJA.md
+├── LICENSE
+└── README.md
 ```
+
+Os arquivos binários `icons/icon.ico` e `icons/icon.png` não ficam versionados. Eles são restaurados localmente a partir dos arquivos `.b64`.
 
 ## Requisitos para desenvolvimento
 
@@ -64,120 +93,70 @@ atende_rapido/
 - Python 3.11 ou superior.
 - Inno Setup 6, apenas para gerar o instalador.
 
-## Como executar em modo desenvolvimento
-
-Clone o repositório:
+## Como executar em desenvolvimento
 
 ```bat
 git clone https://github.com/gabrielogaier/atende-rapido.git
 cd atende-rapido
-```
-
-Execute:
-
-```bat
 start_windows.bat
 ```
 
-Esse script cria o ambiente virtual, instala as dependências e inicia o aplicativo.
+O script cria o ambiente virtual, instala as dependências e inicia o aplicativo.
 
-## Como gerar o executável
+## Restaurar ícones
 
-Execute:
-
-```bat
-build_windows.bat
-```
-
-O executável será gerado em:
-
-```text
-dist\AtendeRapido.exe
-```
-
-## Como gerar o instalador
-
-Após gerar o executável, execute:
-
-```bat
-setup_windows.bat
-```
-
-O instalador será gerado em:
-
-```text
-installer_output\AtendeRapido_Setup_v0.5.2.exe
-```
-
-## Sobre o Inno Setup
-
-O script `setup_windows.bat` procura o Inno Setup nos principais locais de instalação:
-
-```text
-PATH
-C:\Program Files (x86)\Inno Setup 6\ISCC.exe
-C:\Program Files\Inno Setup 6\ISCC.exe
-%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe
-Registro do Windows
-```
-
-Isso permite funcionar tanto em instalações para todos os usuários quanto em instalações feitas apenas para o usuário atual.
-
-## Configurações do usuário
-
-Quando instalado, o aplicativo salva as configurações em:
-
-```text
-%APPDATA%\AtendeRapido\config.json
-```
-
-Isso evita problemas de permissão ao salvar arquivos dentro de `Program Files`.
-
-## Bandeja do Windows
-
-Ao clicar no botão `X`, o aplicativo não encerra imediatamente. Ele minimiza para a bandeja do Windows.
-
-Para encerrar de verdade:
-
-1. Clique com o botão direito no ícone da bandeja.
-2. Clique em **Sair**.
-
-A versão atual possui proteção contra múltiplas instâncias, evitando a criação de vários ícones na bandeja.
-
-## Observação sobre os ícones no repositório
-
-O projeto usa os arquivos:
-
-```text
-icons\icon.png
-icons\icon.ico
-```
-
-Se os arquivos binários não estiverem presentes após clonar o repositório, gere-os a partir dos arquivos `.b64` disponíveis na pasta `icons` executando:
+O repositório mantém os ícones em Base64 para evitar versionar binários. Para restaurar os arquivos locais:
 
 ```bat
 restore_icons.bat
 ```
 
-## Status da versão
+Os scripts de build e setup também tentam restaurar os ícones automaticamente quando necessário.
 
-Versão atual: `v0.5.2`
+## Gerar executável
 
-Esta versão já permite testar o fluxo completo:
-
-```text
-editar textos → ativar app → digitar sequência → substituir por texto pronto → gerar build → gerar setup
+```bat
+build_windows.bat
 ```
 
-## Próximas melhorias possíveis
+Resultado esperado:
 
-- Salvar automaticamente ao aplicar alterações.
-- Melhorar a experiência de criação de novos atalhos.
-- Adicionar importação/exportação de configurações.
-- Criar tela de primeiro uso.
-- Adicionar opção para iniciar com o Windows.
-- Adicionar assinatura do instalador em versões futuras.
+```text
+dist\AtendeRapido.exe
+```
+
+## Gerar instalador
+
+```bat
+setup_windows.bat
+```
+
+Resultado esperado:
+
+```text
+installer_output\AtendeRapido_Setup_v0.7.0.exe
+```
+
+## Publicação no GitHub
+
+Antes de commitar, confira se os arquivos binários gerados localmente não serão enviados:
+
+```bat
+git status
+git diff
+```
+
+Os arquivos abaixo devem continuar fora do versionamento:
+
+```text
+icons/icon.ico
+icons/icon.png
+build/
+dist/
+installer_output/
+.venv/
+```
 
 ## Licença
 
-Projeto público criado para validação e evolução de uma ferramenta simples de produtividade para atendimento.
+Este projeto está licenciado sob a licença MIT. Consulte o arquivo `LICENSE`.
