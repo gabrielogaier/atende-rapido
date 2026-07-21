@@ -157,6 +157,32 @@ installer_output/
 .venv/
 ```
 
+## How Codex and GPT-5.6 were used
+
+Codex and GPT-5.6 were used throughout the development of Atende Rápido as collaborative engineering tools.
+
+Codex assisted with:
+
+- analyzing the existing Python codebase;
+- planning and implementing new features in phases;
+- improving the Windows desktop architecture;
+- reviewing text expansion and keyboard automation logic;
+- integrating configurable AI providers;
+- improving local API key protection;
+- creating build and installer scripts;
+- documenting the project and preparing the public repository.
+
+GPT-5.6 was used to:
+
+- refine the product concept and user experience;
+- design the AI-assisted writing actions;
+- evaluate human-in-the-loop safeguards;
+- improve prompts used for rewriting, correcting, summarizing, and responding;
+- identify edge cases in desktop automation;
+- assist with debugging and technical documentation.
+
+The final implementation, testing, product decisions, and review of generated changes were performed by the project author. AI-generated suggestions were reviewed and adapted before being included in the application.
+
 ## Licença
 
 Este projeto está licenciado sob a licença MIT. Consulte o arquivo `LICENSE`.
